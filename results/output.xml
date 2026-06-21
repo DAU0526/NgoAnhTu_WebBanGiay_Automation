@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.14.3 on win32)" generated="2026-06-21T19:16:22.298659" rpa="false" schemaversion="5">
+<suite id="s1" name="AdminTests" source="D:\ThucTapTotNghiep_NAT\NgoAnhTu_WebBanGiay_Automation\tests\AdminTests.robot">
+<kw name="Open Browser And Navigate To Home" owner="common_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-21T19:16:22.751537" level="INFO">Opening browser 'chrome' to base url 'https://web-production-fa88.up.railway.app'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-21T19:16:22.751156" elapsed="5.298407"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-21T19:16:28.049881" elapsed="0.037876"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-06-21T19:16:28.088062" elapsed="0.000363"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-06-21T19:16:28.088630" elapsed="0.001664"/>
+</kw>
+<doc>Mở trình duyệt, tối đa hóa cửa sổ và điều hướng về trang chủ</doc>
+<status status="PASS" start="2026-06-21T19:16:22.749239" elapsed="5.341178"/>
+</kw>
+<test id="s1-t1" name="TC_ADMIN_01 - Admin thêm sản phẩm mới thành công" line="16">
+<kw name="Login As Admin" owner="AdminPage">
+<kw name="Go To Admin Login Page" owner="AdminPage">
+<kw name="Go To URL" owner="common_keywords">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-06-21T19:16:28.094063" level="INFO">Opening url 'https://web-production-fa88.up.railway.app/admin/login/'</msg>
+<arg>${BASE_URL}${path}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-06-21T19:16:28.093842" elapsed="0.852094"/>
+</kw>
+<arg>/admin/login/</arg>
+<doc>Điều hướng đến đường dẫn tương đối</doc>
+<status status="PASS" start="2026-06-21T19:16:28.093483" elapsed="0.854387"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${ADMIN_USERNAME_INPUT}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-21T19:16:28.948893" elapsed="0.041932"/>
+</kw>
+<doc>Điều hướng đến trang đăng nhập admin</doc>
+<status status="PASS" start="2026-06-21T19:16:28.093089" elapsed="0.897853"/>
+</kw>
+<kw name="Input Admin Username" owner="AdminPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-21T19:16:28.991619" level="INFO">Typing text 'admin' into text field 'css:input[name='username']'.</msg>
+<arg>${ADMIN_USERNAME_INPUT}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-21T19:16:28.991412" elapsed="0.096490"/>
+</kw>
+<arg>${username}</arg>
+<status status="PASS" start="2026-06-21T19:16:28.991106" elapsed="0.097069"/>
+</kw>
+<kw name="Input Admin Password" owner="AdminPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-21T19:16:29.089887" level="INFO">Typing text '123456' into text field 'css:input[name='password']'.</msg>
+<arg>${ADMIN_PASSWORD_INPUT}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-21T19:16:29.089446" elapsed="0.131638"/>
+</kw>
+<arg>${password}</arg>
+<status status="PASS" start="2026-06-21T19:16:29.088619" elapsed="0.132752"/>
+</kw>
+<kw name="Click Admin Login Button" owner="AdminPage">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-21T19:16:29.222668" level="INFO">Clicking element 'css:input[type='submit']'.</msg>
+<arg>${ADMIN_LOGIN_BTN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-21T19:16:29.222239" elapsed="2.868763"/>
+</kw>
+<status status="PASS" start="2026-06-21T19:16:29.221674" elapsed="2.869453"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>/admin/</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-06-21T19:16:32.091889" elapsed="0.010045"/>
+</kw>
+<arg>${ADMIN_USER}</arg>
+<arg>${ADMIN_PASS}</arg>
+<doc>Đăng nhập với tài khoản admin</doc>
+<status status="PASS" start="2026-06-21T19:16:28.092266" elapsed="4.009851"/>
+</kw>
+<kw name="Add New Product" owner="AdminPage">
+<kw name="Go To Add Product Page" owner="AdminPage">
+<kw name="Go To URL" owner="common_keywords">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-06-21T19:16:32.104804" level="INFO">Opening url 'https://web-production-fa88.up.railway.app/admin/app/product/add/'</msg>
+<arg>${BASE_URL}${path}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-06-21T19:16:32.103987" elapsed="2.148040"/>
+</kw>
+<arg>/admin/app/product/add/</arg>
+<doc>Điều hướng đến đường dẫn tương đối</doc>
+<status status="PASS" start="2026-06-21T19:16:32.103628" elapsed="2.148574"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${ADMIN_PRODUCT_NAME}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-21T19:16:34.252440" elapsed="0.029363"/>
+</kw>
+<doc>Điều hướng đến trang thêm sản phẩm mới</doc>
+<status status="PASS" start="2026-06-21T19:16:32.103293" elapsed="2.178719"/>
+</kw>
+<kw name="Input Product Name" owner="AdminPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-21T19:16:34.282626" level="INFO">Typing text 'Air Jordan 1 Low Test' into text field 'css:input[name='name']'.</msg>
+<arg>${ADMIN_PRODUCT_NAME}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-21T19:16:34.282433" elapsed="0.118911"/>
+</kw>
+<arg>${name}</arg>
+<status status="PASS" start="2026-06-21T19:16:34.282166" elapsed="0.119384"/>
+</kw>
+<kw name="Input Product Price" owner="AdminPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-21T19:16:34.402989" level="INFO">Typing text '3239000' into text field 'css:input[name='price']'.</msg>
+<arg>${ADMIN_PRODUCT_PRICE}</arg>
+<arg>${price}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-21T19:16:34.402335" elapsed="0.103744"/>
+</kw>
+<arg>${price}</arg>
+<status status="PASS" start="2026-06-21T19:16:34.401774" elapsed="0.104447"/>
+</kw>
+<kw name="Click Save Product Button" owner="AdminPage">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-21T19:16:34.507253" level="INFO">Clicking element 'css:input[name='_save']'.</msg>
+<arg>${ADMIN_SAVE_BTN}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-21T19:16:34.507080" elapsed="0.082717"/>
+</kw>
+<status status="PASS" start="2026-06-21T19:16:34.506729" elapsed="0.083243"/>
+</kw>
+<arg>Air Jordan 1 Low Test</arg>
+<arg>3239000</arg>
+<doc>Thêm sản phẩm mới qua trang admin</doc>
+<status status="PASS" start="2026-06-21T19:16:32.102775" elapsed="2.487265"/>
+</kw>
+<kw name="Verify Product Created" owner="AdminPage">
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>/admin/app/product/</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2026-06-21T19:16:34.591555" elapsed="3.207777"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-06-21T19:16:37.815383" level="INFO">Current page contains text 'Air Jordan 1 Low Test'.</msg>
+<arg>${name}</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-06-21T19:16:37.799523" elapsed="0.016100"/>
+</kw>
+<arg>Air Jordan 1 Low Test</arg>
+<doc>Xác nhận sản phẩm vừa tạo xuất hiện trong danh sách</doc>
+<status status="PASS" start="2026-06-21T19:16:34.590777" elapsed="3.225079"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-06-21T19:16:37.817621" elapsed="0.000400"/>
+</kw>
+<doc>Đăng nhập admin → điền thông tin sản phẩm mới → lưu
+→ sản phẩm xuất hiện trong danh sách</doc>
+<tag>admin</tag>
+<tag>smoke</tag>
+<status status="PASS" start="2026-06-21T19:16:28.090570" elapsed="9.728052"/>
+</test>
+<test id="s1-t2" name="TC_ADMIN_02 - Admin duyệt đơn hàng thành công" line="24">
+<kw name="Login As Admin" owner="AdminPage">
+<kw name="Go To Admin Login Page" owner="AdminPage">
+<kw name="Go To URL" owner="common_keywords">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-06-21T19:16:37.823025" level="INFO">Opening url 'https://web-production-fa88.up.railway.app/admin/login/'</msg>
+<arg>${BASE_URL}${path}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-06-21T19:16:37.822605" elapsed="1.296980"/>
+</kw>
+<arg>/admin/login/</arg>
+<doc>Điều hướng đến đường dẫn tương đối</doc>
+<status status="PASS" start="2026-06-21T19:16:37.822072" elapsed="1.297895"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<msg time="2026-06-21T19:16:54.290176" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-25.png"&gt;&lt;img src="selenium-screenshot-25.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-06-21T19:16:54.290435" level="FAIL">Element 'css:input[name='username']' not visible after 15 seconds.</msg>
+<arg>${ADMIN_USERNAME_INPUT}</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-06-21T19:16:39.120156" elapsed="15.173112">Element 'css:input[name='username']' not visible after 15 seconds.</status>
+</kw>
+<doc>Điều hướng đến trang đăng nhập admin</doc>
+<status status="FAIL" start="2026-06-21T19:16:37.821770" elapsed="16.471777">Element 'css:input[name='username']' not visible after 15 seconds.</status>
+</kw>
+<kw name="Input Admin Username" owner="AdminPage">
+<arg>${username}</arg>
+<status status="NOT RUN" start="2026-06-21T19:16:54.293847" elapsed="0.000081"/>
+</kw>
+<kw name="Input Admin Password" owner="AdminPage">
+<arg>${password}</arg>
+<status status="NOT RUN" start="2026-06-21T19:16:54.294035" elapsed="0.000025"/>
+</kw>
+<kw name="Click Admin Login Button" owner="AdminPage">
+<status status="NOT RUN" start="2026-06-21T19:16:54.294227" elapsed="0.000024"/>
+</kw>
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>/admin/</arg>
+<arg>timeout=${TIMEOUT}</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="NOT RUN" start="2026-06-21T19:16:54.294436" elapsed="0.000070"/>
+</kw>
+<arg>${ADMIN_USER}</arg>
+<arg>${ADMIN_PASS}</arg>
+<doc>Đăng nhập với tài khoản admin</doc>
+<status status="FAIL" start="2026-06-21T19:16:37.821316" elapsed="16.473397">Element 'css:input[name='username']' not visible after 15 seconds.</status>
+</kw>
+<kw name="Go To Order Admin Page" owner="AdminPage">
+<doc>Điều hướng đến trang quản lý đơn hàng</doc>
+<status status="NOT RUN" start="2026-06-21T19:16:54.295669" elapsed="0.000063"/>
+</kw>
+<kw name="Select First Order" owner="AdminPage">
+<doc>Chọn checkbox của đơn hàng đầu tiên</doc>
+<status status="NOT RUN" start="2026-06-21T19:16:54.296497" elapsed="0.000055"/>
+</kw>
+<kw name="Choose Approve Action" owner="AdminPage">
+<doc>Chọn action duyệt đơn hàng và bấm thực hiện</doc>
+<status status="NOT RUN" start="2026-06-21T19:16:54.297390" elapsed="0.000109"/>
+</kw>
+<kw name="Verify Order Approved" owner="AdminPage">
+<doc>Xác nhận thông báo duyệt đơn hàng thành công</doc>
+<status status="NOT RUN" start="2026-06-21T19:16:54.298292" elapsed="0.000065"/>
+</kw>
+<kw name="Run Keyword If Test Failed" owner="BuiltIn" type="TEARDOWN">
+<kw name="Take Screenshot On Failure" owner="common_keywords">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-06-21T19:16:54.402496" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-26.png"&gt;&lt;img src="selenium-screenshot-26.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-06-21T19:16:54.300858" elapsed="0.101946"/>
+</kw>
+<doc>Chụp ảnh màn hình khi test case thất bại</doc>
+<status status="PASS" start="2026-06-21T19:16:54.300183" elapsed="0.103050"/>
+</kw>
+<arg>Take Screenshot On Failure</arg>
+<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
+<status status="PASS" start="2026-06-21T19:16:54.299617" elapsed="0.103934"/>
+</kw>
+<doc>Đăng nhập admin → chọn đơn hàng đầu tiên
+→ chọn action Duyệt → xác nhận thành công</doc>
+<tag>admin</tag>
+<tag>smoke</tag>
+<status status="FAIL" start="2026-06-21T19:16:37.819994" elapsed="16.584023">Element 'css:input[name='username']' not visible after 15 seconds.</status>
+</test>
+<kw name="Close All Browsers" owner="common_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<kw name="Close All Browsers" owner="common_keywords">
+<msg time="2026-06-21T19:16:54.501385" level="FAIL">Maximum limit of started keywords and control structures exceeded.</msg>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.500585" elapsed="0.000923">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.499833" elapsed="0.002425">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.498788" elapsed="0.003871">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.497071" elapsed="0.005906">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.495032" elapsed="0.008376">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.490914" elapsed="0.012917">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.489665" elapsed="0.014611">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.488834" elapsed="0.015847">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.487728" elapsed="0.017450">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.486446" elapsed="0.019150">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.485938" elapsed="0.020217">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.485734" elapsed="0.020662">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.485523" elapsed="0.021373">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.485167" elapsed="0.022276">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.484643" elapsed="0.023499">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.483507" elapsed="0.026697">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.477134" elapsed="0.035166">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.473909" elapsed="0.039142">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.473243" elapsed="0.040451">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.472726" elapsed="0.041518">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.472315" elapsed="0.042605">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.471866" elapsed="0.043453">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.470957" elapsed="0.044744">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.470397" elapsed="0.045536">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.469982" elapsed="0.046146">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.469481" elapsed="0.046812">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.468823" elapsed="0.047632">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.468104" elapsed="0.048512">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.467348" elapsed="0.049454">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.466722" elapsed="0.050250">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.466055" elapsed="0.051074">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.465503" elapsed="0.051779">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.463010" elapsed="0.054423">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.461421" elapsed="0.056174">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.460338" elapsed="0.057410">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.457972" elapsed="0.060042">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.455796" elapsed="0.062379">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.451516" elapsed="0.066891">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.450790" elapsed="0.067755">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.450027" elapsed="0.068662">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.448425" elapsed="0.070403">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.446146" elapsed="0.072854">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.445321" elapsed="0.073831">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.444269" elapsed="0.075015">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.443364" elapsed="0.076048">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.442476" elapsed="0.077067">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.441781" elapsed="0.077889">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.441189" elapsed="0.078614">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.440664" elapsed="0.079330">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.439712" elapsed="0.080433">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.439062" elapsed="0.081285">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.438113" elapsed="0.082364">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.436988" elapsed="0.083614">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.435546" elapsed="0.085184">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.435126" elapsed="0.085724">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.434745" elapsed="0.086224">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.434432" elapsed="0.086659">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.434004" elapsed="0.087247">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.433644" elapsed="0.087726">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.433196" elapsed="0.088289">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.432726" elapsed="0.088909">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.432177" elapsed="0.089576">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.431295" elapsed="0.090644">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.430714" elapsed="0.091377">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.430299" elapsed="0.091937">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.429792" elapsed="0.092556">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.429193" elapsed="0.093263">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.428649" elapsed="0.093915">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.428212" elapsed="0.094458">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.427826" elapsed="0.094949">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.427444" elapsed="0.095438">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.426983" elapsed="0.096001">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.426470" elapsed="0.096620">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.425960" elapsed="0.097237">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.425324" elapsed="0.097986">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.424284" elapsed="0.099241">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.422936" elapsed="0.100746">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.422168" elapsed="0.101767">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.421385" elapsed="0.102735">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.420194" elapsed="0.104260">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.419733" elapsed="0.107004">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.419289" elapsed="0.108284">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.418905" elapsed="0.108980">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.418503" elapsed="0.109700">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.418045" elapsed="0.110369">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.417599" elapsed="0.111065">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.417101" elapsed="0.111831">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.416365" elapsed="0.112846">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.415590" elapsed="0.113882">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.414839" elapsed="0.114985">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.414389" elapsed="0.115908">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.413957" elapsed="0.116443">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.413561" elapsed="0.116985">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.413127" elapsed="0.117550">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.412724" elapsed="0.118050">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.412160" elapsed="0.118719">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.411424" elapsed="0.119542">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.410854" elapsed="0.120198">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.410186" elapsed="0.120954">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Đóng tất cả trình duyệt sau khi chạy xong suite</doc>
+<status status="FAIL" start="2026-06-21T19:16:54.409245" elapsed="0.122005">Maximum limit of started keywords and control structures exceeded.</status>
+</kw>
+<doc>Test Suite: Quản trị Admin
+TC_ADMIN_01, TC_ADMIN_02</doc>
+<status status="FAIL" start="2026-06-21T19:16:22.300923" elapsed="32.230416">Suite teardown failed:
+Maximum limit of started keywords and control structures exceeded.</status>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="2" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="2" skip="0">admin</stat>
+<stat pass="0" fail="2" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat pass="0" fail="2" skip="0" id="s1" name="AdminTests">AdminTests</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
