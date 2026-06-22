@@ -8,20 +8,18 @@ Resource          ../resources/page_objects/ProductPage.resource
 Resource          ../resources/page_objects/CartPage.resource
 Resource          ../resources/page_objects/OrderPage.resource
 
+Variables         ../resources/environment.variables.yml
+
 Suite Setup       Open Browser And Navigate To Home
 Suite Teardown    Close All Browsers
 Test Teardown     Run Keyword If Test Failed    Take Screenshot On Failure
-
-*** Variables ***
-${VALID_USER}    user01
-${VALID_PASS}    Pass@1234
 
 *** Test Cases ***
 TC_ORDER_01 - Thanh toán đơn hàng thành công
     [Documentation]    Điền đầy đủ thông tin giao hàng hợp lệ → đặt hàng thành công,
     ...                hệ thống redirect về trang hóa đơn
     [Tags]    order    smoke
-    Login As User    ${VALID_USER}    ${VALID_PASS}
+    Login As User    ${VALID_USERNAME}    ${VALID_PASSWORD}
     Verify Login Success
     Go To Home Page
     Click First Product

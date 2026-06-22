@@ -7,20 +7,18 @@ Resource          ../resources/page_objects/HomePage.resource
 Resource          ../resources/page_objects/ProductPage.resource
 Resource          ../resources/page_objects/CartPage.resource
 
+Variables         ../resources/environment.variables.yml
+
 Suite Setup       Open Browser And Navigate To Home
 Suite Teardown    Close All Browsers
 Test Teardown     Run Keyword If Test Failed    Take Screenshot On Failure
-
-*** Variables ***
-${VALID_USER}    user01
-${VALID_PASS}    Pass@1234
 
 *** Test Cases ***
 TC_CART_01 - Thêm sản phẩm vào giỏ hàng thành công
     [Documentation]    Đã đăng nhập, vào trang chi tiết sản phẩm,
     ...                bấm Thêm vào giỏ → sản phẩm xuất hiện trong /cart/
     [Tags]    cart    smoke
-    Login As User    ${VALID_USER}    ${VALID_PASS}
+    Login As User    ${VALID_USERNAME}    ${VALID_PASSWORD}
     Verify Login Success
     Go To Home Page
     Click First Product

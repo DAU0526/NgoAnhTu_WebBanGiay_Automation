@@ -4,17 +4,12 @@ Documentation     Test Suite: Đăng ký tài khoản
 Resource          ../resources/common_keywords.resource
 Resource          ../resources/page_objects/RegisterPage.resource
 
+Variables         ../resources/environment.variables.yml
+
 Suite Setup       Open Browser And Navigate To Home
 Suite Teardown    Close All Browsers
 Test Teardown     Run Keyword If Test Failed    Take Screenshot On Failure
 
-*** Variables ***
-${NEW_USER}       user_reg_01
-${NEW_EMAIL}      user_reg_01@gmail.com
-${NEW_FIRST}      Nguyen
-${NEW_LAST}       Test
-${NEW_PASS}       Pass@1234
-${EXIST_USER}     admin
 
 *** Test Cases ***
 TC_REG_01 - Đăng ký thành công với thông tin hợp lệ
@@ -22,11 +17,11 @@ TC_REG_01 - Đăng ký thành công với thông tin hợp lệ
     ...                hệ thống redirect về trang đăng nhập
     [Tags]    register    smoke
     Submit Register Form
-    ...    ${NEW_USER}
+    ...    ${NEW_USERNAME}
     ...    ${NEW_EMAIL}
-    ...    ${NEW_FIRST}
-    ...    ${NEW_LAST}
-    ...    ${NEW_PASS}
+    ...    ${NEW_FIRSTNAME}
+    ...    ${NEW_LASTNAME}
+    ...    ${NEW_PASSWORD}
     Verify Register Success
 
 TC_REG_02 - Đăng ký thất bại khi để trống username
@@ -38,7 +33,7 @@ TC_REG_02 - Đăng ký thất bại khi để trống username
     ...    user02@gmail.com
     ...    Thu
     ...    Hai
-    ...    ${NEW_PASS}
+    ...    ${NEW_PASSWORD}
     Verify Register Failed With Error    This field is required.
 
 TC_REG_03 - Đăng ký thất bại khi username đã tồn tại
@@ -46,9 +41,9 @@ TC_REG_03 - Đăng ký thất bại khi username đã tồn tại
     ...                "A user with that username already exists."
     [Tags]    register    negative
     Submit Register Form
-    ...    ${EXIST_USER}
+    ...    ${EXIST_USERNAME}
     ...    exist@gmail.com
     ...    Tu
     ...    Ngo
-    ...    ${NEW_PASS}
+    ...    ${NEW_PASSWORD}
     Verify Register Failed With Error    A user with that username already exists.

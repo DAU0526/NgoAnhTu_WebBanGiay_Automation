@@ -2,22 +2,15 @@ BASE_URL: https://web-production-fa88.up.railway.app
 BROWSER: chrome
 TIMEOUT: 15s
 DELAY: 0
-
-# Tài khoản test thông thường
 VALID_USERNAME: user01
 VALID_PASSWORD: Pass@1234
 INVALID_PASSWORD: saimatkhau
-
-# Tài khoản đăng ký mới (TC_REG_01) - phải chưa tồn tại trong DB
 NEW_USERNAME: user_reg_01
 NEW_EMAIL: user_reg_01@gmail.com
 NEW_FIRSTNAME: Nguyen
 NEW_LASTNAME: Test
 NEW_PASSWORD: Pass@1234
-
-# Tài khoản đã tồn tại (TC_REG_03)
 EXIST_USERNAME: admin
-
-# Tài khoản admin (TC_ADMIN_01, TC_ADMIN_02)
 ADMIN_USERNAME: admin
-ADMIN_PASSWORD: Admin@1234
+ADMIN_PASSWORD: 123456
+HEADLESS: False
