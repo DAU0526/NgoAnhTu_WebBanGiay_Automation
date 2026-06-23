@@ -59,7 +59,7 @@ robot --version
 ## Project Structure
 
 ```
-robot_pom_template/
+NgoAnhTu_WebBanGiay_Automation/
 ├── resources/
 │   ├── common_keywords.resource          # Global setup and teardown actions
 │   ├── environment.variables.yml         # Environment variables (URL, credentials)
@@ -207,3 +207,5 @@ After running, open the following files in your browser:
 
 - `results/report.html` — overall Pass/Fail summary
 - `results/log.html` — detailed step-by-step log with screenshots on failure
+
+Author: Ngô Anh Tú
